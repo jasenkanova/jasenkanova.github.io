@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nova Earth Project j.d.o.o. — Stručno savjetovanje</title>
+<meta name="description" content="Menadžment, znanstveno-tehničke studije i podatkovna analitika. Pula, Hrvatska."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#000; --panel:#0f0f10; --line:#1a1a1c; --text:#fff; --muted:#bdbdbf;
+    --g1: radial-gradient(900px 500px at 10% -10%, rgba(255,255,255,.06), transparent 60%);
+    --g2: radial-gradient(700px 400px at 90% 0%, rgba(255,255,255,.05), transparent 60%);
+    --glass: rgba(255,255,255,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;}
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1100px,92%);margin:auto}
+
+  /* subtle apple-like grid + gradients */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:
+      linear-gradient(to right, rgba(255,255,255,.03) 1px, transparent 1px) 0 0/42px 42px,
+      linear-gradient(to bottom, rgba(255,255,255,.03) 1px, transparent 1px) 0 0/42px 42px,
+      var(--g1), var(--g2);
+    opacity:.45;
+  }
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 0;}
+  .brand{font-weight:700;font-size:18px;letter-spacing:.2px}
+  .navlinks{display:flex;gap:22px;color:#c9c9cb}
+  .cta{padding:10px 16px;border-radius:10px;font-weight:600;background:#fff;color:#000;}
+
+  /* HERO */
+  header{padding:84px 0 54px;}
+  h1{font-size:48px;margin:0 0 18px;letter-spacing:-.02em}
+  .lead{color:#d9d9db;max-width:62ch}
+  .btn{display:inline-block;padding:12px 18px;margin-top:22px;background:#fff;color:#000;border-radius:10px;font-weight:600;}
+
+  section{padding:60px 0;border-top:1px solid var(--line);}
+  h2{font-size:32px;margin:0 0 12px}
+  .sub{color:#c9c9cb;max-width:72ch}
+
+  .cards{display:grid;gap:18px}
+  .three{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .card{background:var(--panel);padding:20px;border-radius:14px;border:1px solid var(--line);}
+  .card h3{margin:0 0 8px;font-size:20px}
+  .card p{color:#d1d1d3}
+
+  /* COLLAGE */
+  .collage{
+    display:grid;gap:12px;margin-top:22px;
+    grid-template-columns:1.2fr 1fr 1fr;
+    grid-auto-rows:160px;
+  }
+  .tile{
+    position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);
+    background:linear-gradient(180deg, var(--glass), transparent);
+  }
+  .tile img{
+    width:100%;height:100%;object-fit:cover;filter:grayscale(100%) contrast(1.05) brightness(.92);
+    transform:scale(1.06);transition:transform .5s ease, filter .5s ease;
+  }
+  .tile:hover img{transform:scale(1.1);filter:grayscale(100%) contrast(1.1) brightness(1);}
+  .tile::after{
+    content:attr(data-cap);position:absolute;left:12px;bottom:12px;
+    font-weight:600;font-size:13px;color:#fff;background:rgba(0,0,0,.55);
+    padding:6px 10px;border-radius:999px;border:1px solid var(--line);
+    backdrop-filter:blur(4px);
+  }
+  /* asym layout */
+  .tall{grid-row:span 2}
+  .wide{grid-column:span 2}
+
+  /* CONTACT */
+  form{display:grid;gap:14px;margin-top:20px}
+  input,textarea{
+    padding:14px;border-radius:10px;border:1px solid var(--line);
+    background:#000;color:#fff;
+  }
+  textarea{min-height:120px;resize:vertical}
+  .send{padding:14px;border:none;border-radius:10px;background:#fff;color:#000;font-weight:700;cursor:pointer;}
+  .success{display:none;margin-top:14px;color:#d1ffd1;font-weight:700;}
+  .foot{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);color:#9a9a9c;font-size:14px}
+
+  @media (max-width:900px){
+    .collage{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+    .wide{grid-column:span 1}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container wrap">
+    <div class="brand">Nova Earth Project j.d.o.o.</div>
+    <div class="navlinks">
+      <a href="#o-nama">O nama</a>
+      <a href="#usluge">Usluge</a>
+      <a href="#proces">Proces</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <a class="cta" href="#kontakt">Kontaktirajte nas</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="container">
+  <h1>Znanje pretvaramo u pametne odluke</h1>
+  <p class="lead">Menadžment, znanstveno-tehničke studije i podatkovna analitika za organizacije koje žele dokazive rezultate — od ideje do implementacije.</p>
+  <a href="#usluge" class="btn">Pogledaj usluge</a>
+</header>
+
+<!-- COLLAGE (novo) -->
+<section class="container" aria-labelledby="gal">
+  <h2 id="gal">Vizualna priča: tehnologija, konzultacije, analitika</h2>
+  <p class="sub">Monokromni koláž koji prikazuje naš rad: od sistemske arhitekture i radionica sa dionicima, do modeliranja podataka i izvještavanja.</p>
+
+  <div class="collage">
+    <figure class="tile tall" data-cap="Tehnologija">
+      <img src="main1.jpg" alt="Serverska i cloud infrastruktura — tehnološka osnova projekata">
+    </figure>
+    <figure class="tile wide" data-cap="Radionice & konzultacije">
+      <img src="main2.jpg" alt="Stručne radionice i konzultacije s upravom i timovima">
+    </figure>
+    <figure class="tile" data-cap="Modeliranje podataka">
+      <img src="main3.jpg" alt="Model podataka i sheme tokova informacija">
+    </figure>
+    <figure class="tile" data-cap="BI & dashboardi">
+      <img src="main4.jpg" alt="Nadzorne ploče i KPI prikazi">
+    </figure>
+    <figure class="tile tall" data-cap="Istraživanje & studije">
+      <img src="main5.jpg" alt="Znanstveno-tehničke studije i istraživanja">
+    </figure>
+    <figure class="tile" data-cap="Dokumentacija">
+      <img src="main6.jpg" alt="Dokumentacija spremna za reviziju i financiranje">
+    </figure>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="o-nama" class="container">
+  <h2>Tko smo mi</h2>
+  <p class="sub">Povezujemo menadžment, znanost i tehnologiju. Radimo transparentno, isporučujemo mjerljive rezultate i prenosimo znanje na vaš tim kako bi rješenja živjela i nakon projekta.</p>
+</section>
+
+<!-- SERVICES -->
+<section id="usluge" class="container">
+  <h2>Naše usluge</h2>
+  <div class="cards three">
+    <div class="card">
+      <h3>Strateško savjetovanje & PMO</h3>
+      <p>Definicija ciljeva, KPI-jeva i portfelja. Uspostava upravljačkih rituala i matrice odgovornosti. Plan provedbe s rokovima i jasnim rizicima.</p>
+    </div>
+    <div class="card">
+      <h3>Znanstvene i tehničke studije</h3>
+      <p>Studije izvodljivosti, cost-benefit, okoliš i održivost. Metodologije provjerljive u reviziji, priprema dokumentacije za natječaje i financiranje.</p>
+    </div>
+    <div class="card">
+      <h3>Analitika podataka & optimizacija</h3>
+      <p>Integracija izvora podataka, BI dashboardi i automatizirani izvještaji. Tehničke evaluacije procesa s fokusom na mjerljiv rast.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section class="container">
+  <h2>Prednosti suradnje</h2>
+  <div class="cards three">
+    <div class="card"><h3>Dokaziv učinak</h3><p>Svaki angažman vežemo uz jasne KPI-jeve i “checkpoint” nakon 90 dana.</p></div>
+    <div class="card"><h3>Interdisciplinarni pristup</h3><p>Menadžment + inženjerstvo + znanstvena metodologija = cjelina, ne fragment.</p></div>
+    <div class="card"><h3>Transparentna cijena</h3><p>Modularni rad, čisti “scope” i stalni pristup radnim dokumentima.</p></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="proces" class="container">
+  <h2>Kako radimo</h2>
+  <div class="cards three">
+    <div class="card"><h3>1. Dijagnostika</h3><p>Kratki intervjui, analiza podataka, mapiranje rizika i brzih dobitaka.</p></div>
+    <div class="card"><h3>2. Dizajn rješenja</h3><p>Scenariji, troškovi/koristi, plan provedbe i KPI usuglašeni sa dionicima.</p></div>
+    <div class="card"><h3>3. Isporuka</h3><p>Vođenje implementacije ili PMO, BI ploče, dokumentacija i prijenos znanja.</p></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" class="container">
+  <h2>Kontaktirajte nas</h2>
+  <form onsubmit="event.preventDefault();document.querySelector('.success').style.display='block';this.reset();">
+    <input type="text" placeholder="Ime i prezime" required>
+    <input type="email" placeholder="Vaša e-pošta" required>
+    <input type="text" placeholder="Organizacija">
+    <textarea placeholder="Vaša poruka"></textarea>
+    <button class="send">Pošaljite</button>
+    <div class="success">Hvala! Vaša prijava je uspješno poslana!</div>
+  </form>
+<div class="foot">
+  Adresa: Alda Negrija 33, 52100 Pula • E-pošta:
+  <a href="mailto:jasenka@novaearthproject.org">jasenka@novaearthproject.org</a><br>
+  © <span id="y"></span> Nova Earth Project j.d.o.o. <br>
+  Sva prava pridržana. <br>
+</div>
+</section>
+
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
